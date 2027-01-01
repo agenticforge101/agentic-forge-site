@@ -74,8 +74,9 @@
   }
 
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
+    menuBtn.addEventListener('click', function (event) {
       setMenu(!menuIsOpen());
+      if (menuIsOpen() && event.detail === 0) nav.querySelector('a').focus();
     });
 
     nav.addEventListener('click', function (event) {
@@ -90,6 +91,10 @@
     });
 
     doc.addEventListener('click', function (event) {
+      if (menuIsOpen() && !header.contains(event.target)) setMenu(false);
+    });
+
+    doc.addEventListener('focusin', function (event) {
       if (menuIsOpen() && !header.contains(event.target)) setMenu(false);
     });
 
@@ -109,11 +114,19 @@
     };
   }
 
+  function pauseOthers(video) {
+    players.forEach(function (other) {
+      var candidate = other.querySelector('video');
+      if (candidate && candidate !== video && !candidate.paused) candidate.pause();
+    });
+  }
+
   // Start a demo, optionally from a given second.
   function startDemo(player, seconds) {
     var p = parts(player);
     if (!p.video) return;
 
+    pauseOthers(p.video);
     if (p.cover) p.cover.hidden = true;
     p.video.controls = true;
 
@@ -145,12 +158,9 @@
       startDemo(player, 0);
     });
 
-    // Only one demo talks at a time.
+    // Native controls can also resume a paused video.
     p.video.addEventListener('play', function () {
-      players.forEach(function (other) {
-        var o = parts(other);
-        if (o.video && o.video !== p.video && !o.video.paused) o.video.pause();
-      });
+      if (!p.video.paused) pauseOthers(p.video);
     });
 
     // Back to the poster when a demo finishes.
