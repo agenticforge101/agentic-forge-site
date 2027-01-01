@@ -133,31 +133,14 @@
   <section class="demos" id="mira" aria-labelledby="demos-title">
     <div class="wrap">
       <div class="demos-head">
-        <h2 id="demos-title">Watch Mira take two calls</h2>
-        <p>Both are demo calls. The callers and the businesses are made up. Captions are on screen.</p>
+        <div>
+          <h2 id="demos-title">Hear Mira take a call</h2>
+          <p>Listen to Mira, an AI receptionist for small businesses, and see the summary you’d receive.</p>
+        </div>
+        <a class="btn btn-line btn-sm" href="#book">Book a free 15-minute chat</a>
       </div>
 
       <div class="demo-grid">
-        <figure class="demo">
-          <div class="player" data-demo="real-estate">
-            <video controls playsinline preload="none" poster="media/mira-real-estate-poster.webp" width="1280" height="720" aria-label="Real estate demo call">
-              <source src="media/mira-real-estate.mp4" type="video/mp4">
-              <p>Your browser can’t play this video. <a href="media/mira-real-estate.mp4">Download the real estate demo</a>.</p>
-            </video>
-            <button class="player-cover" type="button" hidden>
-              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg></span>
-              <span class="visually-hidden">Play the real estate demo, 1 minute 45 seconds</span>
-            </button>
-          </div>
-          <figcaption>
-            <div class="demo-title">
-              <h3>A renter wants to see a place</h3>
-              <span class="num" aria-hidden="true">1:45</span>
-            </div>
-            <p>Real estate demo. Mira offers free times, books one and flags a parking question for an agent.</p>
-          </figcaption>
-        </figure>
-
         <figure class="demo">
           <div class="player" data-demo="flooring">
             <video controls playsinline preload="none" poster="media/mira-flooring-poster.webp" width="1280" height="720" aria-label="Flooring showroom demo call">
@@ -171,15 +154,45 @@
           </div>
           <figcaption>
             <div class="demo-title">
-              <h3>A customer wants a measure and quote</h3>
-              <span class="num" aria-hidden="true">1:41</span>
+              <h3>Flooring showroom</h3>
+              <span class="num" aria-label="Video length">1:41</span>
             </div>
-            <p>Flooring showroom demo. Mira books it, won’t guess prices and flags a water leak as urgent.</p>
+            <dl class="call-summary">
+              <div><dt>Time</dt><dd>Tomorrow, 11:00 am</dd></div>
+              <div><dt>Job</dt><dd>Hybrid flooring measure and quote in Epping.</dd></div>
+            </dl>
+            <p class="callback"><strong>Needs callback</strong> Urgent SMS alert: water under the kitchen floor. Call Alex today.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Next demo: insert a short plumber call and its matching summary here. -->
+
+        <figure class="demo">
+          <div class="player" data-demo="real-estate">
+            <video controls playsinline preload="none" poster="media/mira-real-estate-poster.webp" width="1280" height="720" aria-label="Real estate demo call">
+              <source src="media/mira-real-estate.mp4" type="video/mp4">
+              <p>Your browser can’t play this video. <a href="media/mira-real-estate.mp4">Download the real estate demo</a>.</p>
+            </video>
+            <button class="player-cover" type="button" hidden>
+              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg></span>
+              <span class="visually-hidden">Play the real estate demo, 1 minute 45 seconds</span>
+            </button>
+          </div>
+          <figcaption>
+            <div class="demo-title">
+              <h3>Real estate</h3>
+              <span class="num" aria-label="Video length">1:45</span>
+            </div>
+            <dl class="call-summary">
+              <div><dt>Time</dt><dd>Tomorrow, 11:00 am</dd></div>
+              <div><dt>Job</dt><dd>Rental inspection at 18 Norfolk Road, Epping. Alex’s budget is A$750 a week.</dd></div>
+            </dl>
+            <p class="callback"><strong>Needs callback</strong> Alex wants to know about parking. Please call back today.</p>
           </figcaption>
         </figure>
       </div>
 
-      <p class="demos-foot">These two are set up for an agency and a showroom. Mira works the same way for a workshop or a trade business.</p>
+      <p class="demos-foot">Both calls are simulated and have on-screen captions.</p>
     </div>
   </section>
 
@@ -226,7 +239,7 @@
           <span class="step-n" aria-hidden="true">3</span>
           <div class="step-text">
             <h3>She hands the rest to you</h3>
-            <p>Mira drafts the confirmation email for you to check. Anything urgent or tricky is flagged for a real person, and urgent calls go straight to your phone.</p>
+            <p>Mira drafts a confirmation email for you to check. For urgent calls, you get an SMS alert so you can call back.</p>
             <figure class="said">
               <figcaption class="said-who">Mira (AI)</figcaption>
               <blockquote><p>“That does sound urgent, so I’m flagging it for one of the team to call you back today.”</p></blockquote>
@@ -262,7 +275,6 @@
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Books appointments into free times only, with no double bookings</li>
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Drafts confirmation and follow-up emails for you to check</li>
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tells callers she’s an AI</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Passes urgent or tricky calls to a real person</li>
           </ul>
         </div>
 
@@ -288,7 +300,7 @@
         <div class="who-row">
           <div><h3>Trades</h3><p class="who-sub">Plumbers, electricians and other trades</p></div>
           <p class="who-you">You’re on the tools, up a ladder or driving to the next job.</p>
-          <p class="who-mira">Mira takes the job details and sends anything urgent straight to your phone.</p>
+          <p class="who-mira">Mira takes the job details and sends an SMS alert for urgent calls.</p>
         </div>
         <div class="who-row">
           <h3>Car workshops</h3>
@@ -385,7 +397,7 @@
         </details>
         <details>
           <summary>What if a call is urgent, or Mira can’t help?<span class="faq-icon" aria-hidden="true"></span></summary>
-          <p>She flags it for a real person to call back, and anything urgent goes straight to your phone. In the flooring demo, a water leak gets flagged as urgent.</p>
+          <p>For urgent calls, Mira sends you an SMS alert so you can call back. Other questions she can’t answer appear in your call summary.</p>
         </details>
         <details>
           <summary>Will she quote prices?<span class="faq-icon" aria-hidden="true"></span></summary>

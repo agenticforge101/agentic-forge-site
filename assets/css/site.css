@@ -660,13 +660,13 @@ a {
     overflow-y: auto;
   }
 
-  /* Dim the page behind the open menu */
+  /* Keep the page's booking actions out of sight behind the menu. */
   .menu-open body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(12, 34, 25, 0.55);
+    background: var(--paper);
   }
 
   .js .nav a:not(.nav-cta) {
@@ -775,24 +775,21 @@ a {
 .demos-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.375rem 2rem;
-  padding-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem 2rem;
+  padding-top: 2rem;
+  margin-bottom: 1.75rem;
   border-top: 1px solid var(--line-2);
 }
 
 .demos-head h2 {
-  font-size: 1.5rem;
-  font-stretch: 92%;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .demos-head p {
-  font-size: 0.9375rem;
+  max-width: 36em;
+  margin-top: 0.625rem;
   color: var(--ink-2);
 }
 
@@ -801,9 +798,17 @@ a {
   gap: 2.25rem 1.5rem;
 }
 
-@media (min-width: 48rem) {
-  .demo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.demo {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .demo {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
   }
 }
 
@@ -884,7 +889,11 @@ a {
 }
 
 .demo figcaption {
-  padding-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-media);
+  padding: clamp(1.125rem, 2vw, 1.75rem);
+  line-height: 1.45;
 }
 
 .demo-title {
@@ -900,14 +909,41 @@ a {
   color: var(--ink-2);
 }
 
-.demo figcaption p {
-  margin-top: 0.375rem;
-  max-width: 34em;
+.call-summary {
+  padding-block: 1rem;
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.call-summary > div {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.call-summary > div + div {
+  margin-top: 0.625rem;
+}
+
+.call-summary dt {
+  font-weight: 600;
   color: var(--ink-2);
 }
 
+.callback strong {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.5rem;
+  border-radius: 1rem;
+  background: var(--mint);
+  color: var(--deep);
+  padding: 0.2rem 0.75rem;
+  font-size: 0.875rem;
+}
+
 .demos-foot {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
   max-width: 38em;
   color: var(--ink-2);
 }

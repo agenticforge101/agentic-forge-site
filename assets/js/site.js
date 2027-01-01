@@ -133,7 +133,7 @@
     p.cover.hidden = false;
 
     p.cover.addEventListener('click', function () {
-      startDemo(player);
+      startDemo(player, 0);
     });
 
     // Only one demo talks at a time.
