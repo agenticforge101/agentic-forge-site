@@ -1,0 +1,1703 @@
+/* ==========================================================================
+   Mira by Agentic Forge
+   Plain CSS. No build step. Edit and push.
+
+   1. Fonts and tokens
+   2. Base
+   3. Buttons and links
+   4. Header
+   5. Hero
+   6. Demos
+   7. How it works
+   8. Honesty band
+   9. Who it's for
+   10. Pricing
+   11. Questions
+   12. About
+   13. Contact and footer
+   14. Motion
+   ========================================================================== */
+
+/* 1. Fonts and tokens ------------------------------------------------------ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Stand-ins for the moment before the fonts above arrive. Arial (Roboto on
+   Android) is resized to run as wide as the real face, so lines break in the
+   same places and the page does not jump when the fonts swap in. The sizes
+   were measured against this page's own text. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 100 900;
+  font-stretch: 62% 87%;
+  size-adjust: 88%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 100 900;
+  font-stretch: 88% 125%;
+  size-adjust: 91%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 549;
+  size-adjust: 103.5%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 1000;
+  size-adjust: 101%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Colour. Green is the "answer" button on a phone. */
+  --paper: #f5f7f4;
+  --surface: #ffffff;
+  --ink: #0c2219;
+  --ink-2: #3d5348;
+  --line: #d3dbd4;
+  --line-2: #b7c4ba;
+  --mint: #e4f1e8;
+  --deep: #0b6a47;
+  --answer: #34d17b;
+  --answer-hover: #5fdc97;
+  --forest: #0d2b21;
+  --forest-line: #2b5040;
+  --on-forest: #e9f3ec;
+  --on-forest-2: #a9c6b6;
+  /* The demo recordings have this pale background. It sits behind them
+     while they load, so nothing flashes. */
+  --footage: #f4f6fa;
+  --scroll-thumb: #7d9386;
+
+  /* Type. Archivo is the sign out the front. DM Sans is Mira's own voice. */
+  --font-display: "Archivo", "Archivo Fallback", Arial, sans-serif;
+  --font-body: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --wrap: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(4.5rem, 9vw, 8rem);
+  --header-h: 4.5rem;
+  /* The room one line has: the screen minus both gutters. The biggest
+     text is capped against it, so it still fits on a phone when someone
+     has set a larger text size. */
+  --room: calc(100vw - 2 * var(--gutter));
+
+  /* Radius by role */
+  --r-media: 14px;
+  --r-button: 10px;
+  --r-sheet: 4px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scrollbar-color: var(--scroll-thumb) var(--paper);
+  /* The flash when you tap a link on a phone, in the site's green */
+  -webkit-tap-highlight-color: rgba(11, 106, 71, 0.14);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* Last resort at very large text sizes: a word longer than its line breaks
+     rather than pushing the page sideways */
+  overflow-wrap: break-word;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h1 {
+  /* "another call." is 5.16em long */
+  font-size: min(clamp(2.5rem, 16.5vw, 5.5rem), calc(var(--room) / 5.28));
+  font-stretch: 84%;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  /* Tight letters need a little more air between words */
+  word-spacing: 0.06em;
+}
+
+h2 {
+  /* The longest word, "questions", is 4.15em; it always fits the page */
+  font-size: min(clamp(2.125rem, 1.35rem + 2.9vw, 3.5rem), calc(var(--room) / 4.3));
+  font-stretch: 84%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-stretch: 92%;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--answer);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-forest :focus-visible {
+  outline-color: var(--answer);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Stacked layouts are a single column that never grows past the page.
+   Wider screens set their own columns further down. */
+.hero-grid,
+.demo-grid,
+.honest-grid,
+.who-row,
+.founding,
+.faq-grid,
+.about-grid,
+.record > div,
+.contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section-lead {
+  margin-top: 1rem;
+  max-width: 34em;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  /* Parked above the page however tall it gets; drops in on keyboard focus */
+  transform: translateY(calc(-100% - 2rem));
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-button);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 3. Buttons and links ----------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+}
+
+.text-link {
+  color: var(--deep);
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+.on-forest .text-link {
+  color: var(--answer);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.625rem;
+  border: 2px solid transparent;
+  border-radius: var(--r-button);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--answer);
+  color: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--answer-hover);
+}
+
+.btn-line {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Filled hovers are for a mouse only, so they don't stay stuck after a tap */
+@media (hover: hover) {
+  .btn-line:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.btn-sm {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.125rem;
+  border-width: 1.5px;
+  font-size: 0.9375rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+/* One run of text, so the underline is drawn in one piece */
+.call-link {
+  display: inline-block;
+  padding-block: 0.625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.5;
+}
+
+.call-link:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+/* Phones: the main button runs the full width so it is easy to hit */
+@media (max-width: 29.99rem) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+}
+
+/* 4. Header ---------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--line);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.brand-by {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.nav .nav-cta {
+  display: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.header-phone:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.header-cta.is-primary {
+  background: var(--answer);
+  border-color: var(--answer);
+  color: var(--ink);
+}
+
+.header-cta.is-primary:hover {
+  background: var(--answer-hover);
+  border-color: var(--answer-hover);
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-button);
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+@media (hover: hover) {
+  .menu-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media (hover: none) {
+  .menu-btn:active {
+    background: var(--mint);
+  }
+}
+
+.menu-bars {
+  position: relative;
+  width: 1rem;
+  height: 0.625rem;
+}
+
+.menu-bars::before,
+.menu-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s var(--ease);
+}
+
+.menu-bars::before {
+  top: 0;
+}
+
+.menu-bars::after {
+  bottom: 0;
+}
+
+.menu-btn[aria-expanded="true"] .menu-bars::before {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] .menu-bars::after {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Wide screens: nav sits beside the brand */
+@media (min-width: 60rem) {
+  .nav {
+    margin-left: 1.5rem;
+  }
+}
+
+/* Mid widths: the phone number becomes an icon so nothing crowds */
+@media (max-width: 71.99rem) {
+  .header-phone span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .header-phone {
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-button);
+    padding-inline: 0;
+    transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+  }
+}
+
+@media (max-width: 71.99rem) and (hover: none) {
+  .header-phone:active {
+    background: var(--mint);
+  }
+}
+
+@media (max-width: 71.99rem) and (hover: hover) {
+  .header-phone:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* Small screens: nav folds into a menu */
+@media (max-width: 59.99rem) {
+  .nav {
+    order: 3;
+    width: 100%;
+    padding-bottom: 0.5rem;
+  }
+
+  .js .menu-btn {
+    display: inline-flex;
+  }
+
+  .js .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+    padding: 0.25rem var(--gutter) 1.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .js .nav.is-open {
+    display: flex;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+
+  /* Dim the page behind the open menu */
+  .menu-open body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(12, 34, 25, 0.55);
+  }
+
+  .js .nav a:not(.nav-cta) {
+    min-height: 3.5rem;
+    padding-inline: 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-stretch: 92%;
+    font-weight: 700;
+    font-size: 1.375rem;
+  }
+
+  .js .nav .nav-cta {
+    display: inline-flex;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .header-cta {
+    display: none;
+  }
+
+  .brand-by {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Small phones: keep the brand and the buttons on one row */
+@media (max-width: 23.99rem) {
+  .header-row {
+    column-gap: 0.5rem;
+  }
+
+  .brand-by {
+    font-size: 0.75rem;
+  }
+
+  .menu-btn {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 21.99rem) {
+  .brand-by {
+    display: none;
+  }
+}
+
+/* 5. Hero ------------------------------------------------------------------ */
+
+.hero {
+  padding-block: clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero > .wrap {
+  container-type: inline-size;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.lead {
+  max-width: 31em;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.hero-terms {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* Each sentence stays whole: one line if there is room, otherwise two. */
+.hero-terms span {
+  display: inline-block;
+}
+
+/* Wide screens: the headline is one line, as wide as the page.
+   It is 9.99em long, so the size is the page width divided by that. */
+@media (min-width: 64rem) {
+  .hero h1 {
+    font-size: calc(min(100vw - 2 * var(--gutter) - 1.25rem, var(--wrap)) / 10.02);
+    white-space: nowrap;
+  }
+
+  @supports (font-size: 1cqi) {
+    .hero h1 {
+      font-size: calc(100cqi / 10.02);
+    }
+  }
+
+  .hero h1 span {
+    display: inline-block;
+  }
+
+  .hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* 6. Demos ----------------------------------------------------------------- */
+
+.demos {
+  padding-bottom: var(--section);
+}
+
+.demos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.375rem 2rem;
+  padding-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.demos-head h2 {
+  font-size: 1.5rem;
+  font-stretch: 92%;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+.demos-head p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.demo-grid {
+  display: grid;
+  gap: 2.25rem 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-media);
+  background: var(--footage);
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player video:focus-visible {
+  outline-offset: -4px;
+}
+
+.player-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.player-cover[hidden] {
+  display: none;
+}
+
+.player-cover:focus-visible {
+  outline-offset: -5px;
+  border-radius: var(--r-media);
+}
+
+.play-badge {
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: var(--answer);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(12, 34, 25, 0.3);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.play-badge svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.2rem;
+  fill: currentColor;
+}
+
+.player-cover:hover .play-badge {
+  transform: scale(1.07);
+  background: var(--answer-hover);
+}
+
+@media (max-width: 47.99rem) {
+  .play-badge {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .play-badge svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.demo figcaption {
+  padding-top: 1rem;
+}
+
+.demo-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.demo-title .num {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.demo figcaption p {
+  margin-top: 0.375rem;
+  max-width: 34em;
+  color: var(--ink-2);
+}
+
+.demos-foot {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 38em;
+  color: var(--ink-2);
+}
+
+/* 7. How it works ---------------------------------------------------------- */
+
+.how {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.how h2 {
+  max-width: 12em;
+}
+
+.steps {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step-n {
+  min-width: 0.7em;
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  font-size: clamp(3.25rem, 2.2rem + 3.4vw, 5rem);
+  line-height: 0.78;
+  color: var(--deep);
+}
+
+.step h3 {
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.9375rem);
+  line-height: 1.1;
+}
+
+.step-text > p {
+  margin-top: 0.625rem;
+  max-width: 30em;
+  color: var(--ink-2);
+}
+
+.said {
+  margin-top: 1.25rem;
+  max-width: 27em;
+}
+
+.said-who {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.said p {
+  margin-top: 0.125rem;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-indent: -0.383em;
+}
+
+.clip {
+  grid-column: 1 / -1;
+  display: block;
+  text-decoration: none;
+}
+
+.clip-frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-media);
+  background: var(--footage);
+}
+
+.clip-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .clip:hover .clip-frame img {
+    transform: scale(1.025);
+  }
+}
+
+.clip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.clip-label svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  fill: currentColor;
+}
+
+.clip:hover .clip-label span {
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .clip-frame {
+    aspect-ratio: 8 / 3;
+  }
+}
+
+@media (min-width: 60rem) {
+  .step {
+    grid-template-columns: 5.5rem minmax(0, 5fr) minmax(0, 6fr);
+    gap: 0 2.5rem;
+  }
+
+  .clip {
+    grid-column: auto;
+  }
+}
+
+/* 8. Honesty band ---------------------------------------------------------- */
+
+.on-forest {
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+/* The opening quote mark hangs to the left so the letters line up.
+   On narrow screens the whole quote steps in to make room for it. */
+.bigquote p {
+  padding-left: 0.383em;
+  /* The first line is 7.37em long */
+  font-size: min(clamp(2rem, 11.2vw, 6.5rem), calc(var(--room) / 7.55));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.bigquote p span {
+  display: block;
+}
+
+.bigquote p span:first-child {
+  margin-left: -0.383em;
+}
+
+@media (min-width: 84rem) {
+  .bigquote p {
+    padding-left: 0;
+  }
+}
+
+.bigquote figcaption {
+  margin-top: 1.5rem;
+  color: var(--on-forest-2);
+}
+
+.honest-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--forest-line);
+}
+
+.honest-grid h2 {
+  font-size: clamp(1.875rem, 1.4rem + 1.7vw, 2.75rem);
+}
+
+.honest-grid h2 + p {
+  margin-top: 1rem;
+  max-width: 26em;
+  color: var(--on-forest-2);
+}
+
+.honest-grid h3 {
+  font-size: 1.1875rem;
+}
+
+.marks {
+  margin-top: 0.875rem;
+}
+
+.marks li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 0.6875rem;
+  border-top: 1px solid var(--forest-line);
+}
+
+.marks .icon {
+  margin-top: 0.2rem;
+  stroke-width: 2;
+}
+
+.marks-yes .icon {
+  color: var(--answer);
+}
+
+.marks-no .icon {
+  color: var(--on-forest-2);
+}
+
+@media (min-width: 40rem) {
+  .honest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .honest-intro {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .honest-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    gap: 3.5rem;
+  }
+
+  .honest-intro {
+    grid-column: auto;
+  }
+}
+
+/* 9. Who it's for ---------------------------------------------------------- */
+
+.who-list {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.who-row {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.who-row h3 {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-stretch: 84%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.who-sub {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.who-you {
+  color: var(--ink-2);
+}
+
+.who-mira {
+  font-weight: 500;
+}
+
+.who-foot {
+  margin-top: 1.75rem;
+  max-width: 38em;
+}
+
+@media (min-width: 60rem) {
+  .who-row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
+    gap: 2.5rem;
+    align-items: baseline;
+    padding-block: 1.875rem;
+  }
+
+  .who-you,
+  .who-mira {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+}
+
+/* 10. Pricing -------------------------------------------------------------- */
+
+.pricing {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+/* Set out like a written quote: a heading rule, the price, then line items. */
+.sheet {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 4.5vw, 3rem);
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sheet);
+}
+
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.sheet-head > * {
+  min-width: 0;
+}
+
+.sheet-head span {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.price {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding-block: 1.75rem 1.5rem;
+}
+
+.price strong {
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  font-size: clamp(4rem, 2.4rem + 6.4vw, 6.5rem);
+  /* Never wider than the sheet, even at a larger text size */
+  font-size: min(clamp(4rem, 2.4rem + 6.4vw, 6.5rem), 100cqi / 2.8);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+.price span {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.lines {
+  container-type: inline-size;
+}
+
+.lines > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem 1.5rem;
+  padding-block: 0.9375rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.lines dt {
+  font-weight: 600;
+}
+
+.lines dd {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.lines dd.detail {
+  grid-column: 1 / -1;
+  max-width: 34em;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+/* When the longest row ("Extra minutes" beside "A$0.60 a minute") no longer
+   fits, as it won't at a large text size on a phone, each figure drops under
+   its label. */
+@container (max-width: 13.4em) {
+  .lines > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lines dd {
+    text-align: left;
+  }
+}
+
+.founding {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 1.125rem 1.25rem;
+  background: var(--mint);
+  border-radius: var(--r-sheet);
+}
+
+.founding h3 {
+  font-size: 1.1875rem;
+}
+
+.sheet .cta-row {
+  margin-top: 1.75rem;
+}
+
+/* Wide screens: the price and the offer sit beside the line items. */
+@media (min-width: 64rem) {
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "head head"
+      "price lines"
+      "founding lines"
+      "cta lines";
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .sheet-head {
+    grid-area: head;
+  }
+
+  .price {
+    grid-area: price;
+  }
+
+  .lines {
+    grid-area: lines;
+    padding-top: 0.75rem;
+  }
+
+  .lines > div:first-child {
+    border-top: 0;
+  }
+
+  .lines > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .founding {
+    grid-area: founding;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .sheet .cta-row {
+    grid-area: cta;
+    align-self: end;
+  }
+}
+
+/* 11. Questions ------------------------------------------------------------ */
+
+.faq-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.faq-side p {
+  margin-top: 1rem;
+  max-width: 24em;
+  color: var(--ink-2);
+}
+
+.faq details {
+  border-top: 1px solid var(--line-2);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--line-2);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4rem;
+  padding-block: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  /* Lets the question shrink beside its icon at very large text sizes */
+  overflow-wrap: anywhere;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) {
+  .faq summary:hover {
+    color: var(--deep);
+  }
+}
+
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transition: transform 0.2s var(--ease);
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq details[open] .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+.faq details p {
+  max-width: 36em;
+  padding-bottom: 1.375rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 60rem) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4.5rem;
+  }
+}
+
+/* 12. About ---------------------------------------------------------------- */
+
+.about {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.about-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about-intro p {
+  margin-top: 1.25rem;
+  max-width: 30em;
+}
+
+.about-intro p + p {
+  margin-top: 0.875rem;
+  color: var(--ink-2);
+}
+
+.record > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.record > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.record dt {
+  font-weight: 600;
+}
+
+.record dd {
+  max-width: 36em;
+  color: var(--ink-2);
+}
+
+@media (min-width: 40rem) {
+  .record > div {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 60rem) {
+  .about-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4.5rem;
+  }
+}
+
+/* 13. Contact and footer --------------------------------------------------- */
+
+.contact {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.contact h2 {
+  max-width: 11em;
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  line-height: 0.98;
+}
+
+.contact-lead {
+  margin-top: 1.25rem;
+  max-width: 30em;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--on-forest-2);
+}
+
+.contact .cta-row {
+  margin-top: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.start h3 {
+  font-size: 1.1875rem;
+}
+
+.start ol {
+  margin-top: 0.875rem;
+  counter-reset: start;
+}
+
+.start li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--forest-line);
+  counter-increment: start;
+}
+
+.start li::before {
+  content: counter(start);
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--answer);
+}
+
+@media (min-width: 60rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 4.5rem;
+    align-items: end;
+  }
+
+  .start li:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.big-phone-note {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--forest-line);
+  color: var(--on-forest-2);
+}
+
+.big-phone {
+  display: block;
+  width: fit-content;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  /* The number is 5.41em long */
+  font-size: min(clamp(2.5rem, 0.6rem + 12.6vw, 11rem), calc(var(--room) / 5.5));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--answer);
+  text-decoration: none;
+}
+
+.big-phone:hover {
+  color: var(--answer-hover);
+}
+
+.site-footer {
+  padding-block: 1.25rem 2rem;
+  font-size: 0.9375rem;
+  color: var(--on-forest-2);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--forest-line);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -0.75rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-weight: 600;
+  color: var(--on-forest);
+}
+
+/* 14. Motion --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span,
+  .hero-grid {
+    animation: rise 0.7s var(--ease) both;
+  }
+
+  .hero h1 span:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-grid {
+    animation-delay: 0.18s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
