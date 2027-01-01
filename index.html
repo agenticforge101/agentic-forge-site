@@ -189,7 +189,37 @@
           </figcaption>
         </figure>
 
-        <!-- Next demo: insert a short plumber call and its matching summary here. -->
+        <figure class="demo" id="plumber">
+          <div class="player" data-demo="plumber">
+            <video controls playsinline preload="none" poster="media/mira-plumber-poster.webp" width="1280" height="720" aria-label="Plumber burst pipe demo call">
+              <source src="media/mira-plumber.mp4" type="video/mp4">
+              <p>Your browser can’t play this video. <a href="media/mira-plumber.mp4">Download the plumber demo</a>.</p>
+            </video>
+            <button class="player-cover" type="button" hidden>
+              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg></span>
+              <span class="visually-hidden">Play the plumber demo, 1 minute 3 seconds</span>
+            </button>
+          </div>
+          <figcaption>
+            <div class="demo-title">
+              <h3>Plumber</h3>
+              <span class="num" aria-label="Video length">1:03</span>
+            </div>
+            <dl class="call-summary">
+              <div><dt>Time</dt><dd>Urgent callback booked</dd></div>
+              <div><dt>Job</dt><dd>Burst laundry pipe in North Parramatta. Water off at the meter.</dd></div>
+            </dl>
+            <p class="callback"><strong>Needs callback</strong> Urgent SMS sent to the owner: call Alex on his mobile. Driveway at the back.</p>
+            <details class="plumber-steps">
+              <summary>Jump to a step in this call</summary>
+              <div>
+                <a href="#plumber" data-demo="plumber" data-seek="6"><img src="assets/img/plumber-answer.webp" width="1200" height="450" loading="lazy" alt="">0:06 Burst pipe</a>
+                <a href="#plumber" data-demo="plumber" data-seek="28"><img src="assets/img/plumber-book.webp" width="1200" height="450" loading="lazy" alt="">0:28 Callback</a>
+                <a href="#plumber" data-demo="plumber" data-seek="50"><img src="assets/img/plumber-alert.webp" width="1200" height="450" loading="lazy" alt="">0:50 Owner SMS</a>
+              </div>
+            </details>
+          </figcaption>
+        </figure>
 
         <figure class="demo">
           <div class="player" data-demo="real-estate">
@@ -216,7 +246,7 @@
         </figure>
       </div>
 
-      <p class="demos-foot">Both calls are simulated and have on-screen captions.</p>
+      <p class="demos-foot">All three calls are simulated and have on-screen captions.</p>
     </div>
   </section>
 

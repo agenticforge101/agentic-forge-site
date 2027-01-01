@@ -940,6 +940,37 @@ a {
   font-size: 0.875rem;
 }
 
+.plumber-steps {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--deep);
+}
+
+.plumber-steps summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.plumber-steps > div {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+
+.plumber-steps a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-decoration: underline;
+}
+
+.plumber-steps img {
+  width: 7.5rem;
+  height: auto;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+}
+
 .demos-foot {
   margin-top: 1.25rem;
   font-size: 0.9375rem;
