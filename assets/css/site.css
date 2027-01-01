@@ -193,8 +193,8 @@ h3 {
 }
 
 h1 {
-  /* "another call." is 5.16em long */
-  font-size: min(clamp(2.5rem, 16.5vw, 5.5rem), calc(var(--room) / 5.28));
+  font-size: clamp(2.5rem, 13.5vw, 5.5rem);
+  overflow-wrap: anywhere;
   font-stretch: 84%;
   font-weight: 800;
   line-height: 0.94;
@@ -729,6 +729,10 @@ a {
   display: block;
 }
 
+.hero h1 span:last-child {
+  color: var(--deep);
+}
+
 .hero-grid {
   display: grid;
   gap: 1.5rem;
@@ -747,27 +751,11 @@ a {
   color: var(--ink-2);
 }
 
-/* Each sentence stays whole: one line if there is room, otherwise two. */
-.hero-terms span {
-  display: inline-block;
-}
-
-/* Wide screens: the headline is one line, as wide as the page.
-   It is 9.99em long, so the size is the page width divided by that. */
+/* Size to the column, but let both sentences wrap if the text grows. */
 @media (min-width: 64rem) {
   .hero h1 {
-    font-size: calc(min(100vw - 2 * var(--gutter) - 1.25rem, var(--wrap)) / 10.02);
-    white-space: nowrap;
-  }
-
-  @supports (font-size: 1cqi) {
-    .hero h1 {
-      font-size: calc(100cqi / 10.02);
-    }
-  }
-
-  .hero h1 span {
-    display: inline-block;
+    font-size: min(9vw, 7.25rem);
+    font-size: min(9.5cqi, 7.25rem);
   }
 
   .hero-grid {
