@@ -640,6 +640,7 @@ a {
 
   .js .nav {
     position: absolute;
+    flex-wrap: nowrap;
     left: 0;
     right: 0;
     top: 100%;
@@ -682,13 +683,13 @@ a {
     display: inline-flex;
     margin-top: 1.25rem;
   }
-}
 
-@media (max-width: 39.99rem) {
   .header-cta {
     display: none;
   }
+}
 
+@media (max-width: 39.99rem) {
   .brand-by {
     font-size: 0.8125rem;
   }

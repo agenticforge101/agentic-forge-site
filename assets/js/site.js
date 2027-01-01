@@ -7,6 +7,14 @@
   'use strict';
 
   var doc = document;
+  // With no JS, the same links jump to the working contact button.
+  var booking = doc.getElementById('book');
+  if (booking) {
+    doc.querySelectorAll('a[href="#book"]').forEach(function (link) {
+      link.href = booking.href;
+    });
+  }
+
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Header: show a hairline once the page has scrolled ---------------------- */
