@@ -7,6 +7,15 @@
   'use strict';
 
   var doc = document;
+  // Preserve incoming links from the earlier single-page portfolio.
+  function followPortfolioLink() {
+    if (/^#(evaluation|robotics|services|skills)$/.test(location.hash)) {
+      location.replace('portfolio.html' + location.hash);
+    }
+  }
+  followPortfolioLink();
+  window.addEventListener('hashchange', followPortfolioLink);
+
   // With no JS, the same links jump to the working contact button.
   var booking = doc.getElementById('book');
   if (booking) {

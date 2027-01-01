@@ -1427,12 +1427,31 @@ a {
 
 .about-grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.portrait {
+  width: min(100%, 15rem);
+  border-radius: var(--r-media);
+}
+
+.portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.portfolio h1 {
+  color: var(--deep);
+  font-size: clamp(3rem, 6vw, 5.5rem);
 }
 
 .about-intro p {
   margin-top: 1.25rem;
-  max-width: 30em;
+  max-width: 35em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
 }
 
 .about-intro p + p {
@@ -1467,10 +1486,21 @@ a {
   }
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 48rem) {
   .about-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4.5rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .portfolio {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 }
 
